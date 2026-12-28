@@ -1,7 +1,7 @@
 # Identixia FaceSDK for Go
 
 ```bash
-go get github.com/identixia-IDV/facesdk-go/v2@v2.0.1
+go get github.com/identixia-IDV/facesdk-go/v2@v2.0.3
 ```
 
 Point cgo at the SDK library folder, for example:
@@ -15,7 +15,7 @@ export CGO_LDFLAGS="-L/path/to/identixia-facesdk/lib/linux-x86_64"
 This package does not contain models. Download the edition you licensed:
 
 ```
-https://downloads.identixia.com/facesdk/2.0.1/models/
+https://downloads.identixia.com/facesdk/2.0.3/models/
 ```
 
 Ship `catalog.ixm`, the model files, `license.txt`, and `grant.json` with the app or server.
