@@ -1,7 +1,7 @@
 # Identixia FaceSDK for Go
 
 ```bash
-go get github.com/identixia-IDV/facesdk-go@v2.0.1
+go get github.com/identixia-IDV/facesdk-go/v2@v2.0.1
 ```
 
 Point cgo at the SDK library folder, for example:
