@@ -12,7 +12,9 @@ package native
 import "C"
 
 import (
+	"encoding/json"
 	"errors"
+	"fmt"
 	"unsafe"
 )
 
@@ -32,16 +34,36 @@ func Open(configJSON string) (*Context, error) {
 	req.json.len = C.size_t(len(configJSON))
 	var ctx *C.ix_face_ctx
 	var out *C.ix_face_result
-	if C.ix_face_create(&req, &ctx, &out) != 0 || ctx == nil {
+	status := C.ix_face_create(&req, &ctx, &out)
+	if status != 0 || ctx == nil {
+		detail := ""
 		if out != nil {
+			blob := C.ix_face_result_json(out)
+			detail = ": " + failure(C.GoBytes(unsafe.Pointer(blob.ptr), C.int(blob.len)))
 			C.ix_face_result_release(out)
 		}
-		return nil, errors.New("open failed")
+		return nil, fmt.Errorf("open failed (status %d)%s", int(status), detail)
 	}
 	if out != nil {
 		C.ix_face_result_release(out)
 	}
 	return &Context{ptr: ctx}, nil
+}
+
+// failure is the error message in a response, or the response itself.
+func failure(reply []byte) string {
+	var parsed struct {
+		Error struct{ Code, Message string }
+	}
+	if json.Unmarshal(reply, &parsed) == nil {
+		if parsed.Error.Message != "" {
+			return parsed.Error.Message
+		}
+		if parsed.Error.Code != "" {
+			return parsed.Error.Code
+		}
+	}
+	return string(reply)
 }
 
 func Activate(license string) error {
