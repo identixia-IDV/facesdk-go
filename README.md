@@ -1,5 +1,10 @@
 # Identixia FaceSDK for Go
 
+Go bindings for the Identixia Face SDK for server and desktop face recognition and liveness detection.
+
+<!-- identixia-sample-links -->
+See the [Identixia Face SDK sample apps](https://github.com/identixia-IDV/identixia-face-samples) for platform examples and [release downloads](https://github.com/identixia-IDV/identixia-face-samples/releases).
+
 ```bash
 go get github.com/identixia-IDV/facesdk-go/v2@v2.0.4
 ```
